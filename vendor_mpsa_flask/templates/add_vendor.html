@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Add Vendor</h1>
+<form method="post" class="card p-3 shadow-sm rounded-3">
+  <div class="mb-3">
+    <label class="form-label">Vendor Name</label>
+    <input name="name" class="form-control" placeholder="e.g., ABC Supplies" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Contact</label>
+    <input name="contact" class="form-control" placeholder="email or phone">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Payment Mode</label>
+    <select name="payment_mode" class="form-select" required>
+      {% for m in modes %}
+      <option value="{{ m }}">{{ m }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}

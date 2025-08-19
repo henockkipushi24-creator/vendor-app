@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 m-0">Vendors</h1>
+  <a class="btn btn-success" href="{{ url_for('add_vendor') }}">+ Add Vendor</a>
+</div>
+
+{% if not vendors %}
+  <div class="alert alert-info">No vendors yet. Click "Add Vendor" to create one.</div>
+{% else %}
+  <div class="table-responsive shadow-sm rounded-3">
+    <table class="table table-striped table-hover align-middle m-0">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Contact</th>
+          <th>Payment Mode</th>
+          <th style="width:140px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in vendors %}
+        <tr>
+          <td>{{ v.id }}</td>
+          <td>{{ v.name }}</td>
+          <td>{{ v.contact or '-' }}</td>
+          <td>{{ v.payment_mode or '-' }}</td>
+          <td>
+            <form method="post" action="{{ url_for('delete_vendor', vendor_id=v.id) }}" onsubmit="return confirm('Delete this vendor?');">
+              <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}
